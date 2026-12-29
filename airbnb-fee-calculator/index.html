@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airbnb 15.5% Host Fee Calculator: What You Keep per Booking</title>
+<meta name="description" content="Free calculator. See your payout under Airbnb's single 15.5% host fee, compare it with the old 3% split fee, and find the nightly rate that keeps your payout the same.">
+<link rel="canonical" href="https://ledgerlodge5.github.io/airbnb-fee-calculator/">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body><div class="wrap">
+<a class="brand" href="../">LedgerLodge</a>
+<h1>What do you keep after Airbnb's 15.5% host fee?</h1>
+<p>Most home hosts now pay one 15.5% fee, and guests no longer see a separate service fee. If your prices did not move, your payout did. Type one booking to see the difference.</p>
+<form class="card grid" onsubmit="return false">
+<label>Nightly rate ($)<input id="rate" type="number" min="0" step="1" value="150" inputmode="decimal"></label>
+<label>Nights<input id="nights" type="number" min="1" step="1" value="3" inputmode="numeric"></label>
+<label>Cleaning fee you charge ($)<input id="clean" type="number" min="0" step="1" value="90" inputmode="decimal"></label>
+<label>Your costs for this stay ($)<input id="cost" type="number" min="0" step="1" value="110" inputmode="decimal"></label>
+<label>Host fee now (%)<input id="fee" type="number" min="0" max="50" step="0.1" value="15.5" inputmode="decimal"></label>
+<label>Your old host fee (%)<input id="old" type="number" min="0" max="50" step="0.1" value="3" inputmode="decimal"></label>
+</form>
+<div class="card" aria-live="polite">
+<div>You keep on this booking, after the fee and your costs</div><div class="big" id="keep"></div>
+<table><thead><tr><th></th><th>Old fee</th><th>Fee now</th></tr></thead><tbody>
+<tr><td>Booking total</td><td id="g1"></td><td id="g2"></td></tr>
+<tr><td>Airbnb fee</td><td id="f1"></td><td id="f2"></td></tr>
+<tr><td>Payout</td><td id="p1"></td><td id="p2"></td></tr>
+<tr><td>Your costs</td><td id="c1"></td><td id="c2"></td></tr>
+<tr><td><strong>You keep</strong></td><td id="k1"></td><td id="k2"></td></tr></tbody></table>
+<p id="match"></p></div>
+<h2>Now do it for every booking of the year</h2>
+<p>The Vacation Rental Finance Tracker does this math for up to 10 properties. You log each booking and expense once, set the fee for each platform, and see net profit by property and by month. It works in Excel and Google Sheets.</p>
+<p><strong>Set the Airbnb rate first:</strong> open the Settings tab and type your own fee, 15.5% for most hosts, before you log bookings.</p>
+<a class="cta" href="https://www.etsy.com/listing/4637111608">See the tracker on Etsy</a>
+<h2>How the numbers work</h2>
+<p>The fee applies to the nightly rate plus the cleaning fee. The matching rate raises your nightly rate and cleaning fee by the same percentage, so your payout stays where it was under the old fee.</p>
+<p>Under the split fee, guests paid Airbnb a service fee on top of your price. A higher rate today does not always mean guests pay more in total.</p>
+<p>Rates come from Airbnb's help page on <a href="https://www.airbnb.com/support/article/1857">service fees</a>. Some countries differ: Brazil and Mexico pay 16%. Taxes are not included here.</p>
+<footer><p>A planning tool, not tax or financial advice. Everything is calculated in your browser; nothing you type is sent or saved. LedgerLodge is not affiliated with or endorsed by Airbnb.</p>
+<p><a href="../three-paycheck-months-2027/">3-paycheck months in 2027</a> · <a href="../">All templates</a> · <a href="https://ledgerlodge5.github.io/privacy-policy/">Privacy policy and contact</a></p></footer>
+</div><script src="calc.js"></script></body></html>
