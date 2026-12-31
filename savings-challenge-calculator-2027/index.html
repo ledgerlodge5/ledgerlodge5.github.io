@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Savings Challenge Calculator: 52 Weeks or Any Goal</title>
+<meta name="description" content="Type your goal and get every deposit with its 2027 date: weekly, every payday or monthly. Print it or add it to your calendar. Free, no sign-up.">
+<link rel="canonical" href="https://ledgerlodge5.github.io/savings-challenge-calculator-2027/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ledgerlodge5.github.io/savings-challenge-calculator-2027/">
+<meta property="og:title" content="2027 Savings Challenge Calculator: 52 Weeks or Any Goal">
+<meta property="og:description" content="Type your goal and get every deposit with its 2027 date. Free, no sign-up.">
+<meta property="og:image" content="https://ledgerlodge5.github.io/savings-challenge-calculator-2027/plan.png">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 1rem}
+.chips button,.pick{font:inherit;cursor:pointer;color:#1F2A44;background:#F6F3EC;border:1px solid #8b97a8;border-radius:8px}
+.chips button{padding:.4rem .7rem;font-size:.95rem}
+.pick{padding:.35rem .5rem;font-weight:600;font-size:.95rem;text-align:left}
+.on{background:#F6F3EC}.on .pick{background:#3f6447;border-color:#3f6447;color:#fff}
+button:focus-visible{outline:3px solid #F0B860;outline-offset:2px}
+.cmp{font-size:.95rem}#err{color:#B4472F;font-weight:600;margin:.8rem 0 0}#err:empty{display:none}
+.act{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 .3rem}.act .cta{margin:0}
+.act .alt{background:#fff;color:#3f6447;border:1px solid #3f6447}
+#plan{columns:2;column-gap:1.4rem;margin-top:1rem}
+.mo{break-inside:avoid;margin-bottom:1.1rem;font-variant-numeric:tabular-nums}
+.mo h3{display:flex;justify-content:space-between;gap:.4rem;font-size:1rem;margin:0;padding-bottom:.25rem;border-bottom:2px solid #1F2A44}
+.dep{display:flex;align-items:center;gap:.45rem;font-size:.95rem;padding:.2rem 0;border-bottom:1px solid #C9D3C9}
+.dep i{width:.85rem;height:.85rem;border:1.5px solid #46516a;border-radius:3px;flex:none}.dep b{margin-left:auto}
+#ptitle{margin-top:1.6rem}#printed{display:none}
+@media print{body{background:#fff;font-size:11pt;line-height:1.35}.wrap{max-width:none;padding:0}.wrap>*:not(#out),#out>*:not(#sheet){display:none!important}#sheet,#out{border:0;padding:0;margin:0}#ptitle{margin:0;font-size:18pt}#plan{columns:3}#printed{display:block}}
+</style></head>
+<body><div class="wrap">
+<a class="brand" href="../">LedgerLodge</a>
+<h1>2027 savings challenge calculator</h1>
+<p>Type your goal and when you want to reach it. You get every deposit with its date, in whole dollars that add up to your goal exactly. It works if you start late, too.</p>
+<form class="card" onsubmit="return false">
+<label>Savings goal ($)<input id="goal" inputmode="numeric" autocomplete="off" value="1378"></label>
+<div class="chips"><button type="button" data-goal="500">$500</button><button type="button" data-goal="1000">$1,000</button><button type="button" data-goal="1378">$1,378 classic</button><button type="button" data-goal="5000">$5,000</button><button type="button" data-goal="10000">$10,000</button></div>
+<div class="grid">
+<label>First deposit<input id="start" type="date" value="2027-01-01"></label>
+<label>Finish by<input id="end" type="date" value="2027-12-24"></label>
+<label>How often<select id="freq"><option value="week">Every week</option><option value="2week">Every 2 weeks</option><option value="half">1st and 15th of the month</option><option value="month">Once a month</option></select></label>
+<label>Deposit size<select id="style"><option value="rise">Small to big</option><option value="fall">Big to small</option><option value="same">Same amount</option><option value="mix">Mixed up, like envelopes</option></select></label>
+</div><p id="err" role="alert"></p></form>
+<div id="out">
+<div class="card" aria-live="polite"><div>Your first deposit</div><div class="big" id="first"></div><p id="sum"></p><p><b id="peak"></b></p></div>
+<h2>Same goal, four ways to get there</h2>
+<p>The total never changes. What changes is the month that hurts. Tap one to use it.</p>
+<table class="cmp"><thead><tr><th>Deposits</th><th>First</th><th>Biggest</th><th>Heaviest month</th></tr></thead><tbody id="cmp"></tbody></table>
+<div class="act"><button class="cta" id="print" type="button">Print my plan</button><button class="cta alt" id="ics" type="button">Add to my calendar</button><button class="cta alt" id="copy" type="button">Copy a link to this plan</button></div>
+<p class="small" id="copied" aria-live="polite">The calendar file works with Google Calendar, Apple Calendar and Outlook.</p>
+<div class="card" id="sheet"><h2 id="ptitle"></h2><div id="plan"></div><p class="small" id="printed">Made with the free calculator at ledgerlodge5.github.io/savings-challenge-calculator-2027</p></div>
+</div>
+<div id="fortrack"><h2>See if you are ahead or behind</h2>
+<p>A printed plan cannot tell you what to do after a missed week. The 2027 Savings Challenge Tracker can: mark each deposit and it shows ahead or behind, your estimated finish date, and the deposit needed to finish on time. It follows up to 4 challenges and comes with printable grids. For Google Sheets and Excel.</p>
+<a class="cta" href="https://www.etsy.com/listing/4648306166">See the tracker on Etsy</a></div>
+<div id="forpay" hidden><h2>Saving on payday? Check the bills first</h2>
+<p>A deposit only sticks if that paycheck can cover it. The Paycheck Budget Planner places each bill in the paycheck that has to pay it and shows the first date you could run short. Tested in Google Sheets.</p>
+<a class="cta" href="https://www.etsy.com/listing/4641015482">See the planner on Etsy</a>
+<p>Only want to follow the challenge? See the <a href="https://www.etsy.com/listing/4648306166">2027 Savings Challenge Tracker</a>.</p></div>
+<h2>The classic 52-week challenge in 2027</h2>
+<p>Save $1 in week 1, $2 in week 2, up to $52 in week 52. The total is $1,378. Start on Friday, January 1 and the last deposit lands on December 24. The catch: October has five Fridays and costs $210, and December still asks for $202, right before the holidays. Choose “Big to small” and December costs $10.</p>
+<h2>How much to save each week</h2>
+<table><thead><tr><th>Goal in one year</th><th>Every week (52)</th><th>Every 2 weeks (26)</th></tr></thead><tbody>
+<tr><td>$500</td><td>$9.62</td><td>$19.24</td></tr><tr><td>$1,000</td><td>$19.24</td><td>$38.47</td></tr><tr><td>$5,000</td><td>$96.16</td><td>$192.31</td></tr><tr><td>$10,000</td><td>$192.31</td><td>$384.62</td></tr></tbody></table>
+<p class="small">Rounded up to the next cent, before any interest.</p>
+<h2>If you miss a deposit</h2>
+<p>Do not start over. Set the goal to what is still left to save, put today as the first deposit, and keep the same finish date. The new plan spreads the gap over the deposits that remain.</p>
+<h2>Saving for more than one thing?</h2>
+<p>Insurance, gifts, a trip and a cushion compete for the same money. The <a href="https://www.etsy.com/listing/4647296778">Annual Financial Planner</a> turns your yearly goals and bills into monthly amounts, side by side.</p>
+<footer><p>A planning tool, not financial advice. It does not move money. Everything is calculated in your browser; nothing you type is sent or saved.</p>
+<p><a href="../three-paycheck-months-2027/">3-paycheck months in 2027</a> · <a href="../">All templates</a> · <a href="https://ledgerlodge5.github.io/privacy-policy/">Privacy policy and contact</a></p></footer>
+</div><script src="calc.js"></script></body></html>
